@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register & Login - Alter-Eco</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script> <!-- Linked to external JavaScript -->
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1 class="logo">ALTER-ECO</h1>
+            <div class="account-cart-links">
+                <a href="shopping_cart.html">
+                    <img src="cart.svg" alt="Cart" style="width: 24px; height: 24px;">
+                </a>
+                <a href="contact.html">
+                    <img src="contact.svg" alt="Contact" style="width: 24px; height: 24px;">
+                </a>
+            </div>
+        </div>
+        <nav>
+            <ul class="navigation-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="eco-products.html">Eco-Products</a></li>
+                <li><a href="news-blogs.html">News and Blogs</a></li>
+                <li><a href="sustainability-tips.html">Sustainability Tips</a></li>
+                <li><a href="register-login.html">Register &amp; Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Register</h2>
+            <form id="register-form">
+                <label for="first-name">First Name:</label>
+                <input type="text" id="first-name" name="first-name">
+
+                <label for="last-name">Last Name:</label>
+                <input type="text" id="last-name" name="last-name">
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
+
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone">
+
+                <label for="address">Address:</label>
+                <input type="text" id="address" name="address">
+
+                <label for="interests">I am interested in:</label>
+                <select id="interests" name="interests">
+                    <option value="news">News and Blogs</option>
+                    <option value="eco-products">Eco-Products</option>
+                    <option value="sustainability-tips">Sustainability Tips</option>
+                </select>
+
+                <label for="notifications">Enable Notifications for Daily Sustainability Tips:</label>
+                <input type="checkbox" id="notifications" name="notifications">
+
+                <button type="submit">Register</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Login</h2>
+            <form id="login-form">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username">
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password">
+
+                <button type="submit" id="login-submit">Login</button>
+            </form>
+            <p><a href="#" id="forgot-password">Forgot your password?</a></p>
+            <p><a href="#" id="forgot-username">Forgot your username?</a></p>
+        </section>
+    </main>
+
+    <!-- Modal for password/username reset -->
+    <div id="reset-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Reset Your Information</h3>
+            <form id="reset-form">
+                <label for="reset-email">Email Address:</label>
+                <input type="email" id="reset-email" name="reset-email" required>
+
+                <label for="reset-type">What do you need to reset?</label>
+                <select id="reset-type" name="reset-type" required>
+                    <option value="password">Password</option>
+                    <option value="username">Username</option>
+                </select>
+
+                <button type="submit">Send Reset Link</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Alter-Eco. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Function to load cart items
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartTableBody = document.getElementById('cart-items');
+            const totalPriceElement = document.getElementById('total-price');
+            let totalPrice = 0;
+
+            cart.forEach((item, index) => {
+                const row = document.createElement('tr');
+                const itemTotal = item.price * item.quantity; // Calculate total for each item
+                totalPrice += itemTotal; // Update total price
+
+                row.innerHTML = `
+                    <td><img src="${item.image}" alt="${item.name}" width="50"></td>
+                    <td>${item.name}</td>
+                    <td>€${item.price.toFixed(2)}</td>
+                    <td>
+                        <input type="number" value="${item.quantity}" min="1" onchange="updateQuantity(${index}, this.value)">
+                    </td>
+                    <td>€${itemTotal.toFixed(2)}</td>
+                    <td>
+                        <button onclick="deleteItem(${index})">Delete</button>
+                    </td>
+                `;
+                cartTableBody.appendChild(row);
+            });
+
+            // Display total price
+            totalPriceElement.textContent = `€${totalPrice.toFixed(2)}`;
+        }
+
+        // Function to update the quantity of an item
+        function updateQuantity(index, newQuantity) {
+            const cart = JSON.parse(localStorage.getItem('cart'));
+            cart[index].quantity = parseInt(newQuantity);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            location.reload(); // Refresh the page to reflect changes
+        }
+
+        // Function to delete an item from the cart
+        function deleteItem(index) {
+            const cart = JSON.parse(localStorage.getItem('cart'));
+            cart.splice(index, 1); // Remove the item
+            localStorage.setItem('cart', JSON.stringify(cart));
+            location.reload(); // Refresh the page to reflect changes
+        }
+
+        // Function to proceed to checkout
+        function proceedToCheckout() {
+            
+            // Add your checkout process logic here
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCart);
+    </script>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+    
+            <h1 class="logo">ALTER-ECO</h1>
+    
+            <div class="account-cart-links">
+                <a href="shopping_cart.html">
+                    <img src="cart.svg" alt="Cart" style="width: 24px; height: 24px;">
+                </a>
+                <a href="contact.html">
+                    <img src="contact.svg" alt="Contact" style="width: 24px; height: 24px;">
+                </a>
+            </div>
+        </div>
+    
+        <nav>
+            <ul class="navigation-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="eco-products.html">Eco-Products</a></li>
+                <li><a href="news-blogs.html">News and Blogs</a></li>
+                <li><a href="sustainability-tips.html">Sustainability Tips</a></li>
+                <li><a href="register-login.html">Register &amp; Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="shopping-cart-page">
+        <h1>Shopping Cart</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="cart-items">
+                <!-- Items will be dynamically loaded here -->
+            </tbody>
+        </table>
+        <div class="cart-summary">
+            <h2>Total Price: <span id="total-price">€0.00</span></h2>
+            <a href="checkout_page.html" id="checkout-link" style="text-decoration: none;">
+                <button id="checkout-button">
+                    Proceed to Checkout
+                </button>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Alter-Eco. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>
+

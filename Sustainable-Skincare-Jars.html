@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Food Containers</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        function addToCartAndRedirect(name, price, image) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Check if the item already exists in the cart
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1; // Increment quantity
+            } else {
+                cart.push({ name, price, image, quantity: 1 });
+            }
+
+            // Save the updated cart back to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // Redirect to the cart page
+            window.location.href = "shopping_cart.html";
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+
+            <h1 class="logo">ALTER-ECO</h1>
+
+            <div class="account-cart-links">
+                <a href="shopping_cart.html">Cart</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+
+        <nav>
+            <ul class="navigation-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="eco-products.html">Eco-Products</a></li>
+                <li><a href="news-blogs.html">News and Blogs</a></li>
+                <li><a href="sustainability-tips.html">Sustainability Tips</a></li>
+                <li><a href="register-login.html">Register &amp; Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="product-page">
+        <img src="jars.webp" alt="Glass Food Containers">
+        <div class="product-details">
+            <h1>Sustainable Skincare Jars</h1>
+            <h2>Price: €23.99</h2>
+            <p>Brands offering skincare in glass jars, compostable packaging, or using eco-friendly ingredients like The Ordinary or Ethique.</p>
+            <p><strong>Why it’s eco-friendly:</strong> Promotes the use of natural ingredients and sustainable packaging.</p>
+            <p><strong>Alternative to:</strong> Plastic storage containers.</p>
+            <a href="#" class="buy-button" onclick="addToCartAndRedirect('Sustainable Skincare Jars', 23.99, 'jars.webp')">Buy Now</a>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2024 Alter-Eco. All rights reserved.</p>
+    </footer>
+</body>
+</html>

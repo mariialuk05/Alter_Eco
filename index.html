@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALTER-ECO</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1 class="logo">ALTER-ECO</h1>
+            <div class="account-cart-links">
+                <a href="shopping_cart.html">
+                    <img src="images/cart.svg" alt="Cart" style="width: 24px; height: 24px;">
+                </a>
+                <a href="contact.html">
+                    <img src="images/contact.svg" alt="Contact" style="width: 24px; height: 24px;">
+                </a>
+            </div>
+        </div>
+    
+        <nav>
+            <ul class="navigation-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="eco-products.html">Eco-Products</a></li>
+                <li><a href="news-blogs.html">News and Blogs</a></li>
+                <li><a href="sustainability-tips.html">Sustainability Tips</a></li>
+                <li><a href="register-login.html">Register &amp; Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <header class="hero-section">
+            <div class="hero-content">
+                <div class="hero-image">
+                    <img src="recycle.jpg" alt="Model with Camera">
+                </div>
+                <div class="hero-text">
+                    <h1>Shop all <span class="highlight">NEW IN</span></h1>
+                    <p>Welcome to Alter-Eco! 
+                        Your one-stop marketplace for eco-friendly product alternatives!
+                        Discover a wide range of sustainable products across various categories.
+                    </p>
+                    <button class="shop-button" onclick="location.href='eco-products.html';">Shop all</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="best-sellers">
+            <h2>Shop our best sellers</h2>
+            <div class="carousel">
+                <div class="product">
+                    <img src="make-uppads.jpg" alt="Product 1">
+                    <p class="product-name">Make-Up remover Pads</p>
+                    <p class="product-price">€7.99</p>
+                    <a href="cotton_rounds.html">View Product</a>
+                </div>
+                <div class="product">
+                    <img src="Glass-Nud.jpeg" alt="Product 2">
+                    <p class="product-name">Glass Containers</p>
+                    <p class="product-price">€24.99</p>
+                    <a href="glass-containers.html">View Product</a>
+                </div>
+                <div class="product">
+                    <img src="solar_charger.png" alt="Product 3">
+                    <p class="product-name">Solar Charger</p>
+                    <p class="product-price">€24.99</p>
+                    <a href="solar_charger.html">View Product</a>
+                </div>
+                <div class="product">
+                    <img src="shampoo.webp" alt="Product 4">
+                    <p class="product-name">Solid Shampoo and Conditioner Bars</p>
+                    <p class="product-price">€21.99</p>
+                    <a href="solid_shampoo.html">View Product</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="our-mission">
+            <div class="mission-content">
+                <div class="mission-text">
+                    <h2>Our Mission</h2>
+                    <p>
+                        At Alter-Eco, our mission is to create a more sustainable future by offering 
+                        eco-friendly alternatives to everyday products. We are committed to reducing waste, 
+                        promoting environmentally conscious choices, and empowering individuals to live 
+                        more sustainably. Together, let's take small steps toward a greener tomorrow. 🌱
+                    </p>
+                </div>
+                <div class="mission-image">
+                    <img src="main.jpeg" alt="Our Mission">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Side pop-up sales message -->
+    <div class="side-popup" id="side-popup">
+        <div class="popup-content">
+            <button class="close-btn" id="close-btn">&times;</button>
+            <h2>20% Discount on All Technology Products!</h2>
+            <p>Click below to grab your tech deals.</p>
+            <a href="technology_products.html" class="popup-link">Shop Now</a>
+        </div>
+    </div>
+
+    <footer>
+        <section id="contact">
+            <p>Contact us at <a href="mailto:info@altereco.com">info@altereco.com</a>.</p>
+        </section>
+        <p>©️ 2024 Alter-Eco. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
